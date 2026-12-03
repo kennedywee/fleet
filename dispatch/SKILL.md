@@ -58,7 +58,7 @@ Run the preflight on a machine right before you give it a task. Use one `delegat
 Preflight only. Do not edit a project, switch branches, stash, or reset.
 1. Use the fleet-sync skill. If this machine has no fleet checkout, say so and continue.
 2. For each of full-stop, full-send, new-feature, evidence-driven-testing, before-and-after,
-   sol-loop, file-pr, babysit-pr: readlink -f <skills folder>/<name>. Each must be a folder
+   review-loop, file-pr, babysit-pr: readlink -f <skills folder>/<name>. Each must be a folder
    inside the fleet checkout.
 3. In each of <project paths>: git fetch origin; git status --short --branch; git rev-parse HEAD.
 4. Where the branch is not main: gh pr list --head <branch> --state all

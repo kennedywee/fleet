@@ -1,14 +1,15 @@
 ---
-name: sol-loop
-description: Have OpenAI's GPT Sol review your code changes in a bounded loop, before or after filing a PR. Use when the user says "sol loop".
+name: review-loop
+description: Have another model review your code changes in a bounded loop, before or after filing a PR. Use when the user says "review loop".
 ---
 
-# Sol loop
+# Review loop
 
-Make your code changes more correct before you file a pull request, or sometimes after. A GPT Sol
-reviewer reads the change, you answer its findings, and the loop repeats within a budget.
+Make your code changes more correct before you file a pull request, or sometimes after. A reviewer
+model reads the change, you answer its findings, and the loop repeats within a budget. The default
+reviewer is Gemini 4 Neon on Antigravity.
 
-Make the smallest possible changes that satisfy the Sol reviewer. Watch for scope creep, and push
+Make the smallest possible changes that satisfy the reviewer. Watch for scope creep, and push
 back when a finding is wrong.
 
 ## Budget
@@ -19,7 +20,7 @@ back when a finding is wrong.
   auth, data loss, or state and concurrency, and a blocker or should stays open with evidence.
 - Stop early if a round returns only nits. Declined nits, and fixes to comments, docs, or formatting
   only, need no new round.
-- Use one reviewer only. Sol must not start subagents or reviewers.
+- Use one reviewer only. The reviewer must not start subagents or reviewers.
 - Keep a ledger: id, severity, outcome, and usage if it is returned. Never guess the usage.
 
 ## Scope
@@ -42,10 +43,13 @@ State the intent and what is out of scope in one or two sentences. Run the check
 change. Do not send code that this change breaks. Note missing checks, and checks that failed before
 the change, in the brief.
 
-## Start Sol
+## Start the reviewer
 
-**In T3 Code:** call `orchestrator_capabilities`. Pick the latest Sol, unless the user named a
-version. Do not hardcode an ID. Record the provider, model, and effort only if they are exposed.
+Use Gemini 4 Neon on the Antigravity provider, unless the user names another model.
+
+**In T3 Code:** call `orchestrator_capabilities`. Pick the Antigravity provider and its Gemini 4
+Neon model. Take the IDs from the result. Do not hardcode them. Set the highest reasoning level the
+model offers. Record the provider, model, and effort only if they are exposed.
 
 Use `delegate_task` in every round, with `role: "review"` and `mode: "async"`. Save the `taskId`.
 Use a new `clientRequestId` for each round. `childThreadId` is storage, not the next target. Do not
@@ -53,10 +57,10 @@ use `t3_thread_send`, `create_threads`, or `t3_thread_launch` for review.
 
 If the T3 tools are not listed, try one direct capability call.
 
-**Outside T3 Code:** use a native Sol subagent and keep its ID. In Claude Code, use a custom
-subagent only if it is set up to run Sol.
+**Outside T3 Code:** use a native subagent that runs the reviewer model, and keep its ID. In Claude
+Code, use a custom subagent only if it is set up to run that model.
 
-If no route runs Sol, report the blocker. Do not substitute another model.
+If no route runs the reviewer model, report the blocker. Do not substitute another model.
 
 **While the review runs:** do not edit the scoped files. Wait for the notice. Do not poll, and do
 not start a second reviewer. A timeout, an error, or no reply is not approval. On failure, cancel
@@ -103,13 +107,13 @@ Start another round only if budget remains and one of these is true:
 In T3 Code, use a fresh `delegate_task`. Elsewhere, follow up with the saved native ID.
 
 Send the round 1 brief, the ledger (`fixed:` / `disagree:` / `declined:` with evidence), the same
-base diff, and the change since the last round. Tell Sol to review the open ids and the changed code
-only, and to mark each old id `resolved` or `still open: <reason>`.
+base diff, and the change since the last round. Tell the reviewer to review the open ids and the
+changed code only, and to mark each old id `resolved` or `still open: <reason>`.
 
 ## Stop and ship
 
-- **Agreed:** Sol gives APPROVE on the current behavior diff, no blocker or should is open, and you
-  have no concern of your own.
+- **Agreed:** the reviewer gives APPROVE on the current behavior diff, no blocker or should is
+  open, and you have no concern of your own.
 - **Stuck:** an item stays disputed after two replies, or the budget ends. Show both sides in two or
   three lines each. The user decides. The end of the budget is not approval.
 
@@ -117,12 +121,12 @@ Do not push during the loop. After agreement, push only if the user asked you to
 update the PR. If you push to a PR, add this line above the model and harness line in the
 description:
 
-`Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved`.
+`Reviewed with review-loop: <N> rounds with <model>. Verdict: approved`.
 
 Add `on <effort>` only if you verified the effort.
 
 ## Report
 
-Report the rounds, the model, what Sol changed, the diff size before and after, the fixed and
-declined findings with reasons, and whether you pushed. Report usage if it was exposed. If it was
-not, say so.
+Report the rounds, the model, what the review changed, the diff size before and after, the fixed
+and declined findings with reasons, and whether you pushed. Report usage if it was exposed. If it
+was not, say so.
