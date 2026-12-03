@@ -47,9 +47,9 @@ the change, in the brief.
 
 Use Gemini 4 Neon on the Antigravity provider, unless the user names another model.
 
-**In T3 Code:** call `orchestrator_capabilities`. Pick the Antigravity provider and its Gemini 4
-Neon model. Take the IDs from the result. Do not hardcode them. Set the highest reasoning level the
-model offers. Record the provider, model, and effort only if they are exposed.
+**In T3 Code:** call `orchestrator_capabilities`. Pick the reviewer's provider and model. Take the
+IDs from the result. Do not hardcode them. Set the highest reasoning level the model offers.
+Record the provider, model, and effort only if they are exposed.
 
 Use `delegate_task` in every round, with `role: "review"` and `mode: "async"`. Save the `taskId`.
 Use a new `clientRequestId` for each round. `childThreadId` is storage, not the next target. Do not
