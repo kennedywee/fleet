@@ -68,12 +68,50 @@ done
 link "$fleet/AGENTS.md" "$HOME/.codex/AGENTS.md"
 link "$fleet/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 
-# Upstream skills: `source skill` per line, installed with `npx skills` and updated upstream.
-# One copy goes to ~/.agents/skills, which Codex reads; ~/.claude/skills gets a link to it.
-# Antigravity reads ~/.gemini/config/skills. npx reads no input, so the loop keeps every line.
+# Upstream skills: `source skill` per line (or `source *` for every skill in the repo), installed
+# with `npx skills` and updated upstream. One copy goes to ~/.agents/skills, which Codex reads;
+# ~/.claude/skills gets a link to it. Antigravity reads ~/.gemini/config/skills. npx reads no input,
+# so the loop keeps every line.
+normalize_source() {
+  local s="${1%/}"
+  printf '%s\n' "${s%.git}"
+}
+
+source_installed() {
+  local target lock="$HOME/.agents/.skill-lock.json" packs="$HOME/.agents/.fleet-packs"
+  target="$(normalize_source "$1")"
+  [ -f "$lock" ] && [ -f "$packs" ] && grep -Fxq "$target" "$packs" || return 1
+  node -e '
+    const fs = require("fs");
+    const path = require("path");
+    const [lockPath, target, ...dirs] = process.argv.slice(1);
+    const norm = (s) => String(s || "").replace(/\/+$/, "").replace(/\.git$/, "");
+    const data = JSON.parse(fs.readFileSync(lockPath, "utf8"));
+    const names = Object.entries(data.skills || {})
+      .filter(([, meta]) => norm(meta.sourceUrl) === target || norm(meta.source) === target)
+      .map(([name]) => name);
+    if (names.length === 0) process.exit(1);
+    const ok = names.every((name) => dirs.every((dir) => fs.existsSync(path.join(dir, name))));
+    process.exit(ok ? 0 : 1);
+  ' "$lock" "$target" "$HOME/.agents/skills" "$HOME/.claude/skills" "$(target_dir antigravity)" \
+    2>/dev/null
+}
+
 if command -v npx >/dev/null 2>&1; then
   while read -r source skill; do
     [ -z "${source:-}" ] || [[ "$source" == \#* ]] && continue
+    if [ "$skill" = "*" ]; then
+      source_installed "$source" && continue
+      if npx -y skills add "$source" --skill "*" -g -a claude-code codex antigravity -y \
+        </dev/null; then
+        target="$(normalize_source "$source")"
+        mkdir -p "$HOME/.agents"
+        grep -Fxq "$target" "$HOME/.agents/.fleet-packs" 2>/dev/null ||
+          printf '%s\n' "$target" >>"$HOME/.agents/.fleet-packs"
+        echo "installed $source"
+      fi
+      continue
+    fi
     [ -e "$HOME/.agents/skills/$skill" ] && [ -e "$HOME/.claude/skills/$skill" ] &&
       [ -e "$(target_dir antigravity)/$skill" ] && continue
     npx -y skills add "$source" --skill "$skill" -g -a claude-code codex antigravity -y \

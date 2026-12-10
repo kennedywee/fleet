@@ -1,5 +1,7 @@
 # Upstream skills installed with `npx skills`, not kept in this repo. One per line:
-# the source repo, then the skill name. install.sh adds the missing ones for Claude Code and Codex.
+# the source repo, then the skill name (or `*` for every skill in the repo). install.sh adds the
+# missing ones for Claude Code, Codex and Antigravity.
 # Update them with `npx skills update -g`.
 https://github.com/cloudflare/security-audit-skill security-audit
 https://github.com/vercel-labs/ui ui-sdk
+https://github.com/emilkowalski/skills *
