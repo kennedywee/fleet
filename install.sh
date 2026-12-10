@@ -68,12 +68,39 @@ done
 link "$fleet/AGENTS.md" "$HOME/.codex/AGENTS.md"
 link "$fleet/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 
-# Upstream skills: `source skill` per line, installed with `npx skills` and updated upstream.
-# One copy goes to ~/.agents/skills, which Codex reads; ~/.claude/skills gets a link to it.
-# Antigravity reads ~/.gemini/config/skills. npx reads no input, so the loop keeps every line.
+# Upstream skills: `source skill` per line (or `source *` for every skill in the repo), installed
+# with `npx skills` and updated upstream. One copy goes to ~/.agents/skills, which Codex reads;
+# ~/.claude/skills gets a link to it. Antigravity reads ~/.gemini/config/skills. npx reads no input,
+# so the loop keeps every line.
+source_installed() {
+  local source="$1" lock="$HOME/.agents/.skill-lock.json"
+  [ -f "$lock" ] || return 1
+  node -e '
+    const fs = require("fs");
+    const path = require("path");
+    const [lockPath, source, ...dirs] = process.argv.slice(1);
+    const norm = (s) => String(s || "").replace(/\.git$/, "").replace(/\/+$/, "");
+    const target = norm(source);
+    const data = JSON.parse(fs.readFileSync(lockPath, "utf8"));
+    const names = Object.entries(data.skills || {})
+      .filter(([, meta]) => norm(meta.sourceUrl) === target || norm(meta.source) === target)
+      .map(([name]) => name);
+    if (names.length === 0) process.exit(1);
+    const ok = names.every((name) => dirs.every((dir) => fs.existsSync(path.join(dir, name))));
+    process.exit(ok ? 0 : 1);
+  ' "$lock" "$source" "$HOME/.agents/skills" "$HOME/.claude/skills" "$(target_dir antigravity)" \
+    2>/dev/null
+}
+
 if command -v npx >/dev/null 2>&1; then
   while read -r source skill; do
     [ -z "${source:-}" ] || [[ "$source" == \#* ]] && continue
+    if [ "$skill" = "*" ]; then
+      source_installed "$source" && continue
+      npx -y skills add "$source" --skill "*" -g -a claude-code codex antigravity -y \
+        </dev/null && echo "installed $source"
+      continue
+    fi
     [ -e "$HOME/.agents/skills/$skill" ] && [ -e "$HOME/.claude/skills/$skill" ] &&
       [ -e "$(target_dir antigravity)/$skill" ] && continue
     npx -y skills add "$source" --skill "$skill" -g -a claude-code codex antigravity -y \

@@ -29,9 +29,9 @@ Also here:
 - `mcp.txt`: remote MCP servers (Paper's `https://mcp.paper.design`). `install.sh` adds each one
   to Claude Code and Codex at user scope, and skips a name the agent already has. Each machine signs
   in once: `/mcp` in Claude Code, `codex mcp login paper` in Codex.
-- `skills.txt`: upstream skills we use but do not keep here (`security-audit`, `ui-sdk`).
-  `install.sh` installs them for Claude Code, Codex and Antigravity with `npx skills`;
-  `npx skills update -g` updates them.
+- `skills.txt`: upstream skills we use but do not keep here (`security-audit`, `ui-sdk`,
+  `emilkowalski/skills`). `install.sh` installs them for Claude Code, Codex and Antigravity with
+  `npx skills`; `npx skills update -g` updates them.
 
 **Not in the fleet** (laptop only): `omarchy`, `omarchy-app`, `diagnose-crash`, `superwhisper`. They
 control the Omarchy desktop and come with Omarchy and Superwhisper themselves.
