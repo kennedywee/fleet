@@ -45,8 +45,8 @@ a code failure. Tell the user, and offer to re-run the job.
 - When two PRs fix the same thing, ask the user which one to list. List only that one.
 - Leave out any PR or feature the user excludes. Remember the exclusions for the rest of the
   conversation.
-- PRs whose base is not the default branch, such as a long-lived feature branch, count only when the
-  user wants them.
+- PRs whose base is neither the default branch nor another ready PR in the same stack, such as a
+  long-lived feature branch, count only when the user wants them.
 
 ## 4. Write the notice
 
