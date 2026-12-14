@@ -12,7 +12,7 @@ Claude Code (`~/.claude/skills`), Codex (`~/.codex/skills`) and Antigravity
 The skills:
 
 - **Pull requests:** `file-pr`, `full-stop`, `full-send`, `babysit-pr`, `takeover`,
-  `leaving-pr-comments`, `council`, `sol-loop`, `modernize`.
+  `leaving-pr-comments`, `council`, `sol-loop`, `modernize`, `ready-to-merge-notice`.
 - **Features and testing:** `new-feature`, `evidence-driven-testing`, `before-and-after`,
   `create-verification-skill`, `maintain-verification-skill`.
 - **Review feedback:** `greploop`, `greploop-apps`.

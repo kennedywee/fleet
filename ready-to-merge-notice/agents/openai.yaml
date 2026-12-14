@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ready to Merge Notice"
+  short_description: "Write a plain-text list of PRs that are ready to merge"
+  default_prompt: "Use $ready-to-merge-notice to list my PRs that are ready to merge."
