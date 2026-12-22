@@ -1,12 +1,12 @@
 ---
 name: html-communication
-description: Create standalone HTML explanations, plans, reports, comparisons, and UI mockups with clear blog-style writing and focused diagrams, then publish them through html-upload and return a link. Use when the user wants a plan, spec, write-up, findings, summary, report, comparison, or set of UI mocks presented as readable HTML. Not for HTML that ships as part of a product.
+description: Create standalone HTML explanations, plans, reports, comparisons, and UI mockups with clear blog-style writing and focused diagrams. Publish them through html-upload only when the user asks. Use when the user wants a plan, spec, write-up, findings, summary, report, comparison, or set of UI mocks presented as readable HTML. Not for HTML that ships as part of a product.
 ---
 
 # HTML communication
 
-Present a piece of work as one readable, self-contained HTML document, publish it, and return the
-link.
+Present a piece of work as one readable, self-contained HTML document. Deliver it as a local file.
+Publish it only when the user asks.
 
 ## Explanation first
 
@@ -28,9 +28,7 @@ design skills for presentation; the reference articles guide writing, not visual
 ## Visual explanations
 
 When a relationship is easier to see than describe, read
-[references/visual-explanations.md](references/visual-explanations.md). It adapts the
-visual-selection approach from HumanLayer's `show-me`; it is self-contained and does not require
-installing that skill.
+[references/visual-explanations.md](references/visual-explanations.md).
 
 Choose a flowchart for branching, a sequence diagram for exchanges over time, a state diagram for
 lifecycle changes, or a compact tree/diff for code structure and changes. Use a visualization tool
@@ -82,37 +80,46 @@ When the user asks for variants:
 - Render real styled variants, not descriptions.
 - Label them `A`, `B`, `C`... for easy selection.
 - Lay them out for direct comparison.
-- Keep one local file during drafting and review. After a successful upload, delete it as described
-  below. Publish revisions under a new generated URL unless replacement was requested.
+- Keep one local file during drafting and review. If the user asks you to publish, follow "Publish on
+  request". Publish revisions under a new generated URL unless replacement was requested.
 
 ## Check and deliver
 
 1. Review the explanation, diagrams, and source evidence locally. Visual verification is optional:
    use local previews at desktop and mobile sizes when useful or requested. Do not make browser
    rendering a condition of delivery. Fix any defects found in local checks.
-2. Load and follow the installed `html-upload` skill. Publishing the completed artifact is the
-   default delivery workflow authorized by this skill's user preference; do not ask for confirmation
-   again. An explicit local-only or private request overrides this default. The host is unlisted,
-   not private: anyone with the URL can read the artifact. Do not publish confidential content
-   without authorization to share it that way.
-3. Use `html-upload`'s documented credential loading, CLI, and failure handling. Do not deploy
+2. Keep the HTML file, and give the user its absolute path with a one-line description. Delete only
+   the temporary preview files that you created.
+
+Do not upload the file unless the user asked you to publish, host, upload, or share it through a
+link. A request for an HTML page, report, or plan is not a request to publish it.
+
+## Publish on request
+
+When the user asked for publication, do these steps in place of step 2 above. The request is the
+authorization, so do not ask for confirmation again.
+
+1. Load and follow the installed `html-upload` skill. The host is unlisted, not private: anyone with
+   the URL can read the artifact. Do not publish confidential content without authorization to share
+   it that way.
+2. Use `html-upload`'s documented credential loading, CLI, and failure handling. Do not deploy
    infrastructure or copy credentials into the artifact. If the skill is missing, report that
    publishing is blocked rather than inventing an upload procedure.
-4. Upload the completed file and capture the exact returned URL. Exit status `0` with a complete URL
+3. Upload the completed file and capture the exact returned URL. Exit status `0` with a complete URL
    is successful publication. The host blocks automated agents, so do not fetch, browse, screenshot,
    or compare hosted content. Do not make hosted verification a condition of delivery or label a
    successful upload as unverified. For multi-file output, finish every required upload before
    cleanup.
-5. After all uploads succeed, delete the generated local HTML and temporary preview files created
+4. After all uploads succeed, delete the generated local HTML and temporary preview files created
    for this artifact. Track these exact paths while working; do not use broad directory cleanup or
    delete original project files, user-supplied source files, or unrelated files. This cleanup is
-   the final publishing operation, performed by the agent; keep the CLI's default behavior
-   unchanged. Explicit requests to keep local files take precedence.
-6. Return the exact URL produced by the CLI as a clickable Markdown link, such as `[Open the
-   report](<exact returned URL>)`. The hosted link is the primary deliverable; a local file path
-   alone is insufficient. Never invent or reconstruct the URL. If cleanup fails, return the upload
+   your job, because the CLI deletes nothing. Explicit requests to keep local files take
+   precedence.
+5. Return the exact URL produced by the CLI as a clickable Markdown link, such as `[Open the
+   report](<exact returned URL>)`. Once the file is published, a local file path alone is
+   insufficient. Never invent or reconstruct the URL. If cleanup fails, return the upload
    URL and report which local files remain; do not claim deletion succeeded.
-7. If uploading fails, is unavailable, or has an uncertain result, retain the local HTML and
+6. If uploading fails, is unavailable, or has an uncertain result, retain the local HTML and
    temporary preview files, report the failure or uncertainty, and provide the local path. Follow
    `html-upload`'s retry limits. An uncertain upload response must not be presented as completed
    publication.

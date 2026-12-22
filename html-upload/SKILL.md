@@ -20,8 +20,7 @@ account credentials.
    shorten it, remove its date/time folders, or reconstruct it from the filename. Clipboard support
    is optional and does not affect upload success.
 4. For generated HTML, complete the cleanup workflow below before returning the URL as a clickable
-   link. Original project files and user-supplied source files are retained; the CLI's default
-   behavior must remain unchanged.
+   link. Keep original project files and user-supplied source files.
 
 If the user already authorized publication, proceed without another confirmation. Publish only the
 intended artifact and necessary assets. Respect requests for local-only or private output: this

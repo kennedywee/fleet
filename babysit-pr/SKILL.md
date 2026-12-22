@@ -42,13 +42,18 @@ Wait with `scripts/pr-wait` from this skill's folder. Use its absolute path.
 pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]
 ```
 
-It prints one line per real event. It exits 0 when the `--until` condition is met or the PR merges,
-1 when it needs you (a required check failed, conflicts, unresolved threads, PR closed), and 2 on
-bad input.
+It prints one line per real event. The exit code says why it stopped:
 
-- `ready` (default): required checks are green, Greptile reviewed the head, and no threads are
-  unresolved. Use this to babysit.
-- `green`: required checks only. Use it when the repo has no Greptile.
+- `0`: the `--until` condition is met, or the PR merged.
+- `1`: it needs you. A required check failed, the branch conflicts or is BEHIND, threads are
+  unresolved, the PR closed, or GitHub stayed unreachable.
+- `2`: the input is bad, or another `pr-wait` already watches the PR.
+
+The `--until` conditions:
+
+- `ready` (default): required checks are green, Greptile or Macroscope reviewed the head, and no
+  threads are unresolved. Use this to babysit.
+- `green`: required checks only. Use it when the repo has neither Greptile nor Macroscope.
 - `any-change`: exit on the first event.
 
 In Claude Code, run it with the Monitor tool (`timeout_ms: 3600000`), so each line wakes you.

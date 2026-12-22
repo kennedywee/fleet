@@ -36,11 +36,13 @@ answer depends on another question still open in this round belongs to a later r
 ## Facts are your job
 
 Finding facts is your job, never the user's. When a frontier question needs a fact from the
-environment (the filesystem, tools, and so on), dispatch a subagent to find it. Do not ask the user
-for anything you can look up yourself.
+environment (the filesystem, tools, and so on), look it up yourself. Do not ask the user for
+anything you can look up. Use a subagent only when the search is wide enough to repay its start-up
+reading, such as a survey of several codebases. Give it one narrow question, and use its answer
+without repeating the search.
 
-Do not block on the lookup. A running exploration is an unsettled prerequisite, so only the
-questions downstream of it wait for the subagent to report. Ask the rest of the frontier now.
+When a subagent is running, do not block on it. Its question is an unsettled prerequisite, so only
+the questions downstream of it wait. Ask the rest of the frontier now.
 
 The decisions are the user's. Put each decision to them and wait.
 

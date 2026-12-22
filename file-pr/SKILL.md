@@ -175,9 +175,14 @@ did not test, and which results are from before a later change or merge. Put a r
 
 1. Check the title, description, quotes, and attachments for secrets and private details.
 2. Open a real PR, not a draft, so review bots run.
-3. If `gh pr create` fails because the GraphQL rate limit is used up, open the PR through REST: `gh
+3. Add the labels that fit. Run `gh label list`, choose from the labels that the repository has, and
+   pass each one with `--label` to `gh pr create`. For a PR that is already open, use `gh pr edit
+   <number> --add-label <label>`. Do not create a label unless the user asks. If none fits, say so in
+   your reply.
+4. If `gh pr create` fails because the GraphQL rate limit is used up, open the PR through REST: `gh
    api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`.
-4. If the user also asked you to babysit the PR, continue with the `babysit-pr` skill.
+   Then add the labels with `gh api repos/<owner>/<repo>/issues/<number>/labels -f "labels[]=<label>"`.
+5. If the user also asked you to babysit the PR, continue with the `babysit-pr` skill.
 
 Do not post a follow-up PR comment unless it serves the user's request. When a comment is needed,
 use the `leaving-pr-comments` skill.
