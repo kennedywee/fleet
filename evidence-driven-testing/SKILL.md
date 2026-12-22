@@ -200,11 +200,14 @@ Fill in the Caveats section of `report.md`. Never leave the placeholder.
 
 - `report.md` is the report: what was tested, the environment and exact commit, pass or fail per
   test, and caveats. Extend it; do not rewrite it from scratch.
-- Post the video and the summary as a PR comment. If it is your PR, embed them in the PR
-  description. Attach the video with `gh`: `gh pr comment <number> --body-file summary.md --attach
-  .artifacts/<task-name>/evidence.mp4`, or the same `--attach` flag on `gh pr edit`. Then read the
-  comment or description back, and confirm that it holds the uploaded asset before you claim it is
-  posted.
+- **Someone else's PR:** post the video and the summary as a PR comment: `gh pr comment <number>
+  --body-file summary.md --attach .artifacts/<task-name>/evidence.mp4`.
+- **Your PR:** put them with the testing results in the PR description, as the `file-pr` skill
+  describes. Pass `--attach` to `gh pr create`, or to `gh pr edit` with the full description as the
+  body file. `gh` can add the video URL at the end of the description. If it does, move the URL into
+  the recording's `<details>` block.
+- Read the comment or description back, and confirm that it holds the uploaded asset before you
+  claim it is posted.
 - If the task includes a tracker issue and posting there is authorized, attach the same video with a
   one-line result.
 - Send the report and the recording to the requester.

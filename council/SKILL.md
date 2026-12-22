@@ -54,10 +54,10 @@ Do not let repeated reviews cause scope creep. It is your job to fight to keep t
 ## Record the results
 
 If the work ends in a pull request, put the results in the PR description. Put this section before
-the model and harness line at the end:
+the review line and the model and harness line at the end:
 
 ```markdown
-## Council review
+### Council review
 
 Rounds: 2
 

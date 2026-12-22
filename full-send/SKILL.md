@@ -45,9 +45,8 @@ harness or system approval prompt if one appears.
 3. **Prove it.** Get proof for every change you made. See "Proof".
 4. **Get feedback.** Use the `review-loop` skill to verify the changes. If no route runs its
    reviewer model, skip this step. Do not substitute another model.
-5. **File the PR** with the `file-pr` skill. Rebase onto the latest default branch first. Add one
-   short line to the description that says how you proved the change. Attach the evidence. See
-   "Proof".
+5. **File the PR** with the `file-pr` skill. Rebase onto the latest default branch first. Say in
+   the description how you proved the change. Attach the evidence. See "Proof".
 6. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI failures. Get proof for
    each fix before you push it. Use the `greploop` skill only when the user's request asks for a
    Greptile review.
