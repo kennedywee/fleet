@@ -43,6 +43,12 @@ has a pull request template, keep its headings and fit this content into it.
 | --- | --- |
 | ![<what it shows>](<path>) | ![<what it shows>](<path>) |
 
+### Performance
+
+![<the finding, and every number in the chart>](<path>)
+
+<What the numbers are and how you measured them. Then what does not get faster.>
+
 ### How it works
 
 <The behavior and its rules.>
@@ -54,9 +60,21 @@ has a pull request template, keep its headings and fit this content into it.
 
 </details>
 
+### Issues
+
+- Closes #<number>
+
+### Rolling it out
+
+<Flags, migrations, the order of steps, and the pieces that can ship alone.>
+
 ### Does this break anything?
 
-<What stays the same. Then each risk, known bug, or migration.>
+<Yes or no. What stays the same. Then each difference, risk, or known bug.>
+
+### What I left out
+
+<Each option that was tried or considered, what it would give, and why it is not here.>
 
 ### Testing
 
@@ -71,10 +89,6 @@ has a pull request template, keep its headings and fit this content into it.
 
 </details>
 
-### Issues
-
-- Closes #<number>
-
 Reviewed with <model>: <N> rounds, approved.
 
 Created with <model> in <harness>.
@@ -82,6 +96,12 @@ Created with <model> in <harness>.
 
 **Scale it to the change.** A small fix needs only a short summary, one or two sentences of testing,
 and the closing lines. Drop the headings when the whole description fits in a few short paragraphs.
+Most PRs do not need Performance, Rolling it out, or What I left out. For a large change that uses
+them, see [react/react#38863](https://github.com/react/react/pull/38863).
+
+**Show it when a visual is faster to read.** Use a chart for measured numbers, a `mermaid` diagram
+for a flow, and a table for cases. Read [visuals](references/visuals.md) before you make one. It has
+a script that draws before and after bar charts.
 
 ### Summary
 
@@ -96,14 +116,36 @@ Good:
 
 > My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
 
-Use bullets only for points that the opening does not cover. Add the screenshots when the change is
-visible and the task asks for them. If they no longer match the final code, say what differs.
+Describe the problem as something that happens to a person: "If you keep typing, the page doesn't
+open." Use bullets only for points that the opening does not cover. Start each with its claim in
+bold, and list the costs next to the benefits. For an API change, a short code example can show the
+difference. Add the screenshots when the change is visible and the task asks for them. If they no
+longer match the final code, say what differs.
+
+### Performance
+
+Include this section only when speed, memory, or size is a reason for the change or a cost of it.
+Give numbers that you measured, with the machine and the method. Put the full method in a
+`<details>` block. Say which cases stay the same or get slower. With three or more numbers, add a
+chart.
 
 ### How it works
 
 Explain behavior that the reader cannot guess from the summary. Use a table when several cases
-follow the same pattern. Put endpoint lists and other reference detail in a `<details>` block. Leave
-a blank line after `<summary>` and before `</details>`, so that GitHub renders the Markdown.
+follow the same pattern. When there are several ideas, start each paragraph with its main point in
+bold. Put endpoint lists and other reference detail in a `<details>` block. Leave a blank line after
+`<summary>` and before `</details>`, so that GitHub renders the Markdown.
+
+### Issues
+
+List each issue on its own line. Use `Closes #<number>` only when the PR completes the issue. Use
+`Part of #<number>` when it does not, and say what remains.
+
+### Rolling it out
+
+Include this section when the change has a flag, a migration, or steps that must happen in order.
+For a large change, list the pieces in a table with what each one needs, so that a reviewer can take
+only some of them.
 
 ### Does this break anything?
 
@@ -111,16 +153,15 @@ Answer the question directly. Include this section when the change touches exist
 an API, or permissions. Name each known bug that the PR leaves in place, and say whether it existed
 before.
 
+### What I left out
+
+Include this section only for a real option that a reviewer would ask about. Do not invent options.
+
 ### Testing
 
 State only what you ran or saw. Separate automated checks from what you tried by hand. Say what you
 did not test, and which results are from before a later change or merge. Put a recording in a
 `<details>` block, with one or two sentences on what it shows.
-
-### Issues
-
-List each issue on its own line. Use `Closes #<number>` only when the PR completes the issue. Use
-`Part of #<number>` when it does not.
 
 ### Closing lines
 
