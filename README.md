@@ -12,7 +12,7 @@ Claude Code (`~/.claude/skills`), Codex (`~/.codex/skills`) and Antigravity
 The skills:
 
 - **Pull requests:** `file-pr`, `full-stop`, `full-send`, `babysit-pr`, `takeover`,
-  `leaving-pr-comments`, `council`, `sol-loop`, `modernize`.
+  `leaving-pr-comments`, `council`, `review-loop`, `modernize`.
 - **Features and testing:** `new-feature`, `evidence-driven-testing`, `before-and-after`,
   `create-verification-skill`, `maintain-verification-skill`.
 - **Review feedback:** `greploop`, `greploop-apps`.
@@ -83,11 +83,11 @@ aside as `<name>.bak.<time>`. Skills deleted from the fleet lose their links.
   `maintain-verification-skill` keeps it correct. `evidence-driven-testing` records and posts the
   proof.
 - **One flow per task.** `full-send` runs the skills in order: `new-feature`, the change,
-  `evidence-driven-testing` for proof, `sol-loop` when Sol can be reached, `file-pr`, then
-  `babysit-pr`. `greploop` runs only when you ask for a Greptile review.
+  `evidence-driven-testing` for proof, `review-loop` when its reviewer can be reached, `file-pr`,
+  then `babysit-pr`. `greploop` runs only when you ask for a Greptile review.
 - **Merging.** `full-send` may merge the PR, and only when you say "full send". `full-stop` does the
   same work and never merges.
-- **Other models.** `council` and `sol-loop` ask other providers' models for review, through T3
+- **Other models.** `council` and `review-loop` ask other providers' models for review, through T3
   Code's `delegate_task`.
 
 Requirements: `greploop` and `greploop-apps` need Greptile installed on the repo.

@@ -43,8 +43,8 @@ harness or system approval prompt if one appears.
 2. **Finish the change.** Complete the goal from the user's request with the smallest change that
    works. Fix the case that happened, not every case that could.
 3. **Prove it.** Get proof for every change you made. See "Proof".
-4. **Get feedback.** Use the `sol-loop` skill to verify the changes. If no route runs Sol, skip this
-   step. Do not substitute another model.
+4. **Get feedback.** Use the `review-loop` skill to verify the changes. If no route runs its
+   reviewer model, skip this step. Do not substitute another model.
 5. **File the PR** with the `file-pr` skill. Rebase onto the latest default branch first. Add one
    short line to the description that says how you proved the change. Attach the evidence. See
    "Proof".
@@ -53,7 +53,7 @@ harness or system approval prompt if one appears.
    Greptile review.
 7. **Merge** when the merge gate passes.
 8. **Report** in your final message: the PR link, the merge commit, your proof, and each decision
-   you made for the user. If you skipped the Sol review, say so first.
+   you made for the user. If you skipped the review loop, say so first.
 
 Stay active from step 1 to step 8. If you end your turn while checks or bots are pending, the work
 stops, because nobody will prompt you again. Wait with the watcher from `babysit-pr`, so something
