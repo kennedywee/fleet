@@ -103,7 +103,7 @@ approximate video timestamp, exactly as in the headless path.
 ### Never use the test source as evidence
 
 Never present `--source test` (the synthetic pattern generator) as UI evidence. It exists to
-smoke-test the toolchain. The repo's `tests/test_evidence.py` exercises it.
+smoke-test the toolchain.
 
 ## Steps
 

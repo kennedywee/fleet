@@ -2,8 +2,6 @@
 
 ## Writing
 
-Use clear, direct language inspired by ASD-STE100 (Simplified Technical English). Aim for roughly 80% of its discipline, rather than strict compliance with the specification.
-
 - Use short sentences, familiar words, and consistent technical terms.
 - Prefer active voice and concrete instructions.
 - Express one main idea per sentence. Keep paragraphs focused.

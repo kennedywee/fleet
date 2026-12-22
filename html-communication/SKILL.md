@@ -28,9 +28,7 @@ design skills for presentation; the reference articles guide writing, not visual
 ## Visual explanations
 
 When a relationship is easier to see than describe, read
-[references/visual-explanations.md](references/visual-explanations.md). It adapts the
-visual-selection approach from HumanLayer's `show-me`; it is self-contained and does not require
-installing that skill.
+[references/visual-explanations.md](references/visual-explanations.md).
 
 Choose a flowchart for branching, a sequence diagram for exchanges over time, a state diagram for
 lifecycle changes, or a compact tree/diff for code structure and changes. Use a visualization tool
@@ -106,8 +104,8 @@ When the user asks for variants:
 5. After all uploads succeed, delete the generated local HTML and temporary preview files created
    for this artifact. Track these exact paths while working; do not use broad directory cleanup or
    delete original project files, user-supplied source files, or unrelated files. This cleanup is
-   the final publishing operation, performed by the agent; keep the CLI's default behavior
-   unchanged. Explicit requests to keep local files take precedence.
+   your job, because the CLI deletes nothing. Explicit requests to keep local files take
+   precedence.
 6. Return the exact URL produced by the CLI as a clickable Markdown link, such as `[Open the
    report](<exact returned URL>)`. The hosted link is the primary deliverable; a local file path
    alone is insufficient. Never invent or reconstruct the URL. If cleanup fails, return the upload
