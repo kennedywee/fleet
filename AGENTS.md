@@ -34,6 +34,14 @@ Use plain text for simple questions and routine status updates. Choose the forma
 
 When a fleet skill and a `superpowers` skill conflict, follow the fleet skill. Fleet skills are the ones that link to the fleet repository, such as `full-send`, `new-feature`, and `dhh-rails`. For example, a "full send" request does not stop for the design approval in `superpowers:brainstorming`.
 
+## Pull request and issue labels
+
+When you open a pull request or an issue, add the labels that fit it.
+
+- Run `gh label list` first, and choose only from the labels that the repository has. Do not create a label unless the user asks.
+- Choose by what the change or report is, such as `bug` or `documentation`. Follow the repository's own label rules if it has them.
+- If no label fits, or you do not have permission to add one, leave it off and tell the user.
+
 ## Git commits
 
 Do not credit yourself in a commit. The commit belongs to the user.
