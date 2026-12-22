@@ -5,18 +5,23 @@ description: Cut AI tells from text you write or edit for a human reader (commit
 
 # Unslop
 
-Edit text to remove AI patterns and add a human voice. Leave prose you did not touch alone.
+Edit text to remove AI patterns. In essays and posts, also add a human voice. Leave prose you did
+not touch alone.
 
 ## Process
 
 1. Scan for the patterns below.
 2. Rewrite. Preserve meaning, match intended tone.
-3. Add soul (see next section).
+3. For essays and posts only, add soul (see next section).
 4. Self-audit: "What makes this obviously AI generated?" Fix remaining tells.
 
 ## Adding soul
 
-Removing patterns is half the job. Sterile, voiceless writing is just as obvious.
+This section applies only to essays and posts, such as a blog article or a social post. Skip it for
+commit messages, PR text, docs, code comments, and replies. Those state facts plainly.
+
+In an essay or post, removing patterns is half the job. Sterile, voiceless writing is just as
+obvious.
 
 - **Have opinions.** React to facts instead of neutrally listing pros and cons.
 - **Vary rhythm.** Short sentences. Then longer ones that take their time. Mix it up.

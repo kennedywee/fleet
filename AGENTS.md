@@ -30,6 +30,10 @@ For substantial explanations, comparisons, walkthroughs, or interactive demonstr
 
 Use plain text for simple questions and routine status updates. Choose the format that best helps the user understand the answer.
 
+## Skill precedence
+
+When a fleet skill and a `superpowers` skill conflict, follow the fleet skill. Fleet skills are the ones that link to the fleet repository, such as `full-send`, `new-feature`, and `dhh-rails`. For example, a "full send" request does not stop for the design approval in `superpowers:brainstorming`.
+
 ## Git commits
 
 Do not credit yourself in a commit. The commit belongs to the user.
