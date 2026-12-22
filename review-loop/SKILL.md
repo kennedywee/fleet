@@ -121,9 +121,9 @@ Do not push during the loop. After agreement, push only if the user asked you to
 update the PR. If you push to a PR, add this line above the model and harness line in the
 description:
 
-`Reviewed with review-loop: <N> rounds with <model>. Verdict: approved`.
+`Reviewed with <model>: <N> rounds, approved.`
 
-Add `on <effort>` only if you verified the effort.
+Write `1 round` for a single round.
 
 ## Report
 

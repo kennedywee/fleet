@@ -109,7 +109,8 @@ when the task asks for PR screenshots or uploaded evidence.
    gh pr view <number> --json body --jq .body > /tmp/pr-body.md
    ```
 
-2. Append the comparison table to that file. Reference the local image paths:
+2. Add the comparison table to that file, at the end of its Summary section. If it has no Summary
+   section, put the table after the opening paragraphs. Reference the local image paths:
 
    ```markdown
    | Before | After |
